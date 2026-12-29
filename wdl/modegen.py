@@ -58,7 +58,7 @@ class Modegen:
                     thismode = match.group(1)
                 else:
                     # look for key=value pairs, matching the LAST = on the line
-                    match = re.search(r"^(.+:.+)\s*=\s*(.+?)\n", line)
+                    match = re.search(r"^(.+:.*\S)\s*=\s*(.+?)\n", line)
                     if match:
                         print(f"found match: {match} group 1 {match.group(1)}")
                         # union will hold one of every key specified
@@ -69,7 +69,7 @@ class Modegen:
                         )
                         # if the key is a non-empty TAPLINE setting,
                         # then increment self.taplines[thismode]
-                        if re.search(r'ACF:TAPLINE\d+=\"[\w,-]+\"', line):
+                        if re.search(r'ACF:TAPLINE\d+\s*=\s*"[\w,-]+"', line):
                             print(f"found tapline {match.group(2)}")
                             if thismode not in self.taplines:
                                 print("updating tapline!")
@@ -105,7 +105,7 @@ class Modegen:
                 if re.search(r"^\w+:\w", line):
                     continue
                 # look for key=value pairs in ACF
-                match = re.search("^(.+)=(.+?)\n", line)
+                match = re.search(r"^(.*\S)\s*=\s*(.+?)\n", line)
                 if match:
                     ACFKEY = "ACF:" + match.group(1)
                     ACFVAL = match.group(2)
